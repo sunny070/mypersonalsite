@@ -1,0 +1,220 @@
+import '@testing-library/jest-dom';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import App from './App';
+
+beforeEach(() => {
+  window.history.pushState({}, '', '/');
+  global.fetch = jest.fn(() => Promise.reject(new Error('Network disabled in test')));
+  window.HTMLElement.prototype.scrollIntoView = jest.fn();
+});
+
+afterEach(() => {
+  jest.resetAllMocks();
+});
+
+async function renderPortfolio() {
+  render(<App />);
+  await screen.findByText(/Live GitHub API data is temporarily unavailable/i);
+}
+
+test('renders Sunny Kumar hero, MSeGS experience, and all 8 featured projects', async () => {
+  await renderPortfolio();
+
+  expect(
+    screen.getByRole('heading', {
+      level: 1,
+      name: /Building Digital Experiences That Make an Impact\./i,
+    })
+  ).toBeInTheDocument();
+
+  expect(screen.getAllByText(/Sunny Kumar/i).length).toBeGreaterThan(0);
+  expect(
+    screen.getAllByText(/Mizoram State e-Governance Society/i).length
+  ).toBeGreaterThan(0);
+
+  const projectsSection = document.getElementById('projects');
+  expect(projectsSection).toBeInTheDocument();
+
+  const projectHeadings = [
+    /EMPEX – Mizoram Employment Exchange/i,
+    /Skill Mizoram/i,
+    /Medical Referral Mizoram/i,
+    /Ruangphur/i,
+    /Recruitment Portal/i,
+    /Thenzawl Golf Resort/i,
+    /Mizoram Calendar/i,
+    /Stock Price Prediction/i,
+  ];
+
+  projectHeadings.forEach((pattern) => {
+    expect(within(projectsSection).getByRole('heading', { name: pattern })).toBeInTheDocument();
+  });
+
+  // Ensure EMPEX uses Laravel, Blade, Livewire and never claims Vue.js or Inertia.js
+  const empexCard = within(projectsSection)
+    .getByRole('heading', { name: /EMPEX – Mizoram Employment Exchange/i })
+    .closest('article');
+  expect(within(empexCard).getByText('Laravel')).toBeInTheDocument();
+  expect(within(empexCard).getByText('Blade')).toBeInTheDocument();
+  expect(within(empexCard).getByText('Livewire')).toBeInTheDocument();
+  expect(within(empexCard).queryByText(/Vue\.js/i)).not.toBeInTheDocument();
+  expect(within(empexCard).queryByText(/Inertia\.js/i)).not.toBeInTheDocument();
+});
+
+test('switches hero workbench tabs and filters technical skills', async () => {
+  await renderPortfolio();
+
+  const growthTab = screen.getByRole('tab', { name: 'growth' });
+  await act(async () => {
+    fireEvent.click(growthTab);
+  });
+  expect(screen.getByText(/MBA — Sikkim Manipal University/i)).toBeInTheDocument();
+
+  const skillsSection = document.getElementById('skills');
+  const exploringTab = within(skillsSection).getByRole('tab', { name: /Currently Exploring/i });
+  await act(async () => {
+    fireEvent.click(exploringTab);
+  });
+
+  expect(within(skillsSection).getByText('Generative AI')).toBeInTheDocument();
+  expect(within(skillsSection).getByText('Agentic AI')).toBeInTheDocument();
+  expect(within(skillsSection).queryByRole('heading', { name: /^Backend$/i })).not.toBeInTheDocument();
+});
+
+test('filters projects and opens/closes case study modal', async () => {
+  await renderPortfolio();
+
+  const projectsSection = document.getElementById('projects');
+  const mobileTab = within(projectsSection).getByRole('tab', { name: /Mobile & ML/i });
+
+  await act(async () => {
+    fireEvent.click(mobileTab);
+  });
+
+  expect(
+    within(projectsSection).getByRole('heading', { name: /Mizoram Calendar/i })
+  ).toBeInTheDocument();
+  expect(
+    within(projectsSection).queryByRole('heading', { name: /EMPEX/i })
+  ).not.toBeInTheDocument();
+
+  const detailButtons = within(projectsSection).getAllByRole('button', {
+    name: /Case Study Details/i,
+  });
+
+  await act(async () => {
+    fireEvent.click(detailButtons[0]);
+  });
+
+  const dialog = screen.getByRole('dialog');
+  expect(within(dialog).getByRole('heading', { name: /Mizoram Calendar/i })).toBeInTheDocument();
+
+  await act(async () => {
+    fireEvent.click(within(dialog).getByRole('button', { name: /Close case study/i }));
+  });
+
+  await waitFor(() => {
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+});
+
+test('validates contact form fields and composes valid inquiry', async () => {
+  await renderPortfolio();
+
+  const submitBtn = screen.getByRole('button', { name: /Compose Inquiry/i });
+
+  await act(async () => {
+    fireEvent.click(submitBtn);
+  });
+
+  expect(screen.getByText(/Please enter your full name/i)).toBeInTheDocument();
+  expect(screen.getByText(/Please enter a valid email address/i)).toBeInTheDocument();
+  expect(screen.getByText(/Please share a bit more detail/i)).toBeInTheDocument();
+
+  await act(async () => {
+    fireEvent.change(screen.getByLabelText(/^Name$/i), { target: { value: 'Recruiter Name' } });
+    fireEvent.change(screen.getByLabelText(/^Email$/i), {
+      target: { value: 'recruiter@example.com' },
+    });
+    fireEvent.change(screen.getByLabelText(/^Message$/i), {
+      target: { value: 'We would love to discuss a Laravel and Vue.js engineering role.' },
+    });
+  });
+
+  await act(async () => {
+    fireEvent.click(submitBtn);
+  });
+
+  expect(screen.getByRole('heading', { name: /Message Ready to Send/i })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /Open Email Client/i })).toHaveAttribute(
+    'href',
+    expect.stringContaining('mailto:sunnykumark070@gmail.com')
+  );
+});
+
+test('renders live GitHub stats, heatmap, and repositories when API succeeds', async () => {
+  global.fetch = jest.fn((url) => {
+    if (url.includes('/users/sunny070/repos')) {
+      return Promise.resolve({
+        ok: true,
+        json: () =>
+          Promise.resolve([
+            {
+              id: 1,
+              name: 'mypersonalsite',
+              description: 'Developer portfolio in React',
+              html_url: 'https://github.com/sunny070/mypersonalsite',
+              language: 'JavaScript',
+              stargazers_count: 3,
+              forks_count: 1,
+              fork: false,
+              private: false,
+              updated_at: '2026-12-01T00:00:00Z',
+            },
+          ]),
+      });
+    }
+    if (url.includes('/users/sunny070')) {
+      return Promise.resolve({
+        ok: true,
+        json: () =>
+          Promise.resolve({
+            public_repos: 12,
+            followers: 8,
+            following: 10,
+          }),
+      });
+    }
+    return Promise.resolve({
+      ok: true,
+      json: () =>
+        Promise.resolve({
+          total: { lastYear: 42 },
+          contributions: [
+            { date: '2026-12-12', count: 2, level: 2 },
+            { date: '2026-12-13', count: 0, level: 0 },
+          ],
+        }),
+    });
+  });
+
+  render(<App />);
+
+  const githubSection = document.getElementById('github');
+  expect(await within(githubSection).findByText('mypersonalsite')).toBeInTheDocument();
+  expect(within(githubSection).getByText('12')).toBeInTheDocument();
+  expect(
+    within(githubSection).getByText(/42 public contributions recorded/i)
+  ).toBeInTheDocument();
+});
+
+test('toggles dark and light theme', async () => {
+  await renderPortfolio();
+
+  const toggleBtn = screen.getByRole('button', { name: /Switch to light theme/i });
+  await act(async () => {
+    fireEvent.click(toggleBtn);
+  });
+
+  expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+});

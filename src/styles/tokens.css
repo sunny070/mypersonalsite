@@ -1,0 +1,107 @@
+/* Design Tokens — Editorial Engineering Dark-First System */
+:root {
+  color-scheme: dark;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Surfaces */
+  --bg-primary: #09090b;
+  --bg-secondary: #0f1014;
+  --bg-elevated: #14151b;
+  --bg-card: rgba(20, 21, 27, 0.72);
+  --bg-card-hover: rgba(26, 28, 36, 0.9);
+  --bg-glass: rgba(9, 9, 11, 0.78);
+  --bg-code: #0d0e12;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.24);
+
+  /* Text */
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  /* Accents — Restrained Sky + Emerald + Learning Amber */
+  --accent-primary: #38bdf8;
+  --accent-primary-dim: rgba(56, 189, 248, 0.12);
+  --accent-primary-border: rgba(56, 189, 248, 0.28);
+  --accent-emerald: #10b981;
+  --accent-emerald-dim: rgba(16, 185, 129, 0.12);
+  --accent-emerald-border: rgba(16, 185, 129, 0.28);
+  --accent-amber: #f59e0b;
+  --accent-amber-dim: rgba(245, 158, 11, 0.12);
+  --accent-amber-border: rgba(245, 158, 11, 0.28);
+  --accent-rose: #f43f5e;
+  --accent-rose-dim: rgba(244, 63, 94, 0.12);
+
+  /* Spotlight / Ambient */
+  --spotlight-color: rgba(56, 189, 248, 0.1);
+  --grid-line: rgba(255, 255, 255, 0.035);
+
+  /* Elevation */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.62);
+
+  /* Spacing & Layout */
+  --container-max: 1180px;
+  --nav-height: 68px;
+  --section-space: clamp(5rem, 9vw, 8rem);
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-primary: #fafafa;
+  --bg-secondary: #f4f4f5;
+  --bg-elevated: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --bg-card-hover: #ffffff;
+  --bg-glass: rgba(250, 250, 250, 0.85);
+  --bg-code: #f4f4f5;
+
+  --border-subtle: rgba(9, 9, 11, 0.08);
+  --border-medium: rgba(9, 9, 11, 0.14);
+  --border-strong: rgba(9, 9, 11, 0.24);
+
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+
+  --accent-primary: #0284c7;
+  --accent-primary-dim: rgba(2, 132, 199, 0.08);
+  --accent-primary-border: rgba(2, 132, 199, 0.25);
+  --accent-emerald: #059669;
+  --accent-emerald-dim: rgba(5, 150, 105, 0.08);
+  --accent-emerald-border: rgba(5, 150, 105, 0.24);
+  --accent-amber: #d97706;
+  --accent-amber-dim: rgba(217, 119, 6, 0.09);
+  --accent-amber-border: rgba(217, 119, 6, 0.25);
+  --accent-rose: #e11d48;
+  --accent-rose-dim: rgba(225, 29, 72, 0.08);
+
+  --spotlight-color: rgba(2, 132, 199, 0.08);
+  --grid-line: rgba(9, 9, 11, 0.045);
+
+  --shadow-sm: 0 2px 8px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 12px 30px rgba(9, 9, 11, 0.08);
+  --shadow-lg: 0 24px 60px rgba(9, 9, 11, 0.12);
+}
