@@ -20,7 +20,7 @@ export function useTheme() {
     document.documentElement.setAttribute('data-theme', theme);
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
-      themeMeta.setAttribute('content', theme === 'dark' ? '#06070b' : '#f8f9fc');
+      themeMeta.setAttribute('content', theme === 'dark' ? '#09090b' : '#fafafa');
     }
     try {
       window.localStorage.setItem('sk-portfolio-theme', theme);

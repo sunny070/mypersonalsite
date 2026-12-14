@@ -8,7 +8,7 @@ export const PROFILE = {
   title: 'Software Engineer | Full Stack Developer | Laravel & Vue.js Specialist',
   heroHeadline: 'Building Digital Experiences That Make an Impact.',
   heroIntro:
-    'Full Stack Software Engineer at Mizoram State e-Governance Society (MSeGS) since June 2022. I build production government e-governance platforms—including EMPEX serving 23,388 users—with PHP, Laravel, Livewire, Vue.js, Inertia.js, Tailwind CSS, MySQL, OAuth2, and REST APIs, while expanding into Python ML, data analytics, and AI.',
+    'Software Engineer at Mizoram State e-Governance Society (MSeGS) since June 2022. I design, build, and maintain production-grade government portals and enterprise web platforms with Laravel, PHP, Vue.js, Inertia.js, Livewire, and MySQL.',
   availabilityText: 'Software Engineer @ MSeGS · Since June 2022',
   location: 'Aizawl, Mizoram, India',
   email: 'sunnykumark070@gmail.com',

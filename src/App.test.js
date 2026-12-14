@@ -6,7 +6,6 @@ beforeEach(() => {
   window.history.pushState({}, '', '/');
   global.fetch = jest.fn(() => Promise.reject(new Error('Network disabled in test')));
   window.HTMLElement.prototype.scrollIntoView = jest.fn();
-  window.HTMLCanvasElement.prototype.getContext = jest.fn(() => null);
 });
 
 afterEach(() => {
@@ -18,7 +17,7 @@ async function renderPortfolio() {
   await screen.findByText(/Live GitHub API data is temporarily unavailable/i);
 }
 
-test('renders Sunny Kumar hero, 3D stage, MSeGS experience, and all 8 featured projects', async () => {
+test('renders Sunny Kumar hero, workbench card, MSeGS experience, and all featured projects', async () => {
   await renderPortfolio();
 
   expect(
@@ -28,7 +27,6 @@ test('renders Sunny Kumar hero, 3D stage, MSeGS experience, and all 8 featured p
     })
   ).toBeInTheDocument();
 
-  expect(screen.getByText(/THE DIGITAL ENGINEER · BUILDING BEYOND CODE/i)).toBeInTheDocument();
   expect(screen.getAllByText(/Sunny Kumar/i).length).toBeGreaterThan(0);
   expect(
     screen.getAllByText(/Mizoram State e-Governance Society/i).length
@@ -71,14 +69,14 @@ test('renders Sunny Kumar hero, 3D stage, MSeGS experience, and all 8 featured p
   expect(within(ruangphurCard).getAllByText('Google Maps API').length).toBeGreaterThan(0);
 });
 
-test('switches 3D workstation mode tabs and filters technical skills', async () => {
+test('switches hero workbench tabs and filters technical skills', async () => {
   await renderPortfolio();
 
-  const aiTab = screen.getByRole('tab', { name: 'Python & AI' });
+  const growthTab = screen.getByRole('tab', { name: 'growth' });
   await act(async () => {
-    fireEvent.click(aiTab);
+    fireEvent.click(growthTab);
   });
-  expect(aiTab).toHaveAttribute('aria-selected', 'true');
+  expect(screen.getByText(/MBA — Sikkim Manipal University/i)).toBeInTheDocument();
 
   const skillsSection = document.getElementById('skills');
   const exploringTab = within(skillsSection).getByRole('tab', { name: /Currently Exploring/i });

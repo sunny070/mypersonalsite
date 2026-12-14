@@ -89,7 +89,7 @@
 .project-category-badge {
   background: var(--accent-primary-dim);
   border: 1px solid var(--accent-primary-border);
-  color: var(--accent-primary-soft);
+  color: var(--accent-primary);
 }
 
 .project-status-badge {
@@ -126,7 +126,7 @@
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--accent-cyan);
+  color: var(--accent-emerald);
   margin-bottom: 0.25rem;
 }
 
@@ -200,20 +200,20 @@
 
 .preview-stage--sky::after,
 .preview-stage--indigo::after {
-  background: radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.16), transparent 65%);
+  background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.14), transparent 65%);
 }
 
 .preview-stage--emerald::after,
 .preview-stage--teal::after {
-  background: radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.15), transparent 65%);
+  background: radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.14), transparent 65%);
 }
 
 .preview-stage--amber::after {
-  background: radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.16), transparent 65%);
+  background: radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.14), transparent 65%);
 }
 
 .preview-stage--slate::after {
-  background: radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.14), transparent 65%);
+  background: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.14), transparent 65%);
 }
 
 .browser-frame,
@@ -291,7 +291,7 @@
   font-size: 0.66rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--accent-cyan);
+  color: var(--accent-primary);
 }
 
 .canvas-title {
@@ -401,7 +401,7 @@
 }
 
 .empex-node.is-accent .node-dot {
-  background: var(--accent-cyan);
+  background: var(--accent-emerald);
 }
 
 .empex-bridge-svg {
@@ -416,14 +416,14 @@
 }
 
 .bridge-flow {
-  stroke: var(--accent-cyan);
+  stroke: var(--accent-primary);
   stroke-width: 1.5;
   stroke-dasharray: 6 6;
   animation: dashFlow 2s linear infinite;
 }
 
 .bridge-packet {
-  fill: var(--accent-primary-soft);
+  fill: var(--accent-emerald);
 }
 
 @keyframes dashFlow {
@@ -461,7 +461,7 @@
   width: 100%;
   height: var(--bar-h);
   border-radius: 4px 4px 2px 2px;
-  background: linear-gradient(180deg, var(--accent-cyan), var(--accent-primary));
+  background: linear-gradient(180deg, var(--accent-primary), var(--accent-emerald));
   opacity: 0.85;
   animation: barBreathe 3.2s ease-in-out var(--bar-delay) infinite;
 }
@@ -501,7 +501,7 @@
   display: block;
   width: 100%;
   height: 28%;
-  background: linear-gradient(180deg, transparent, var(--accent-cyan), transparent);
+  background: linear-gradient(180deg, transparent, var(--accent-primary), transparent);
   animation: railScan 2.6s ease-in-out infinite;
 }
 
@@ -529,7 +529,7 @@
 .workflow-step-num {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: var(--accent-cyan);
+  color: var(--accent-primary);
 }
 
 .workflow-step-label {
@@ -584,8 +584,8 @@
 }
 
 .map-ping-ring {
-  fill: rgba(34, 211, 238, 0.16);
-  stroke: rgba(34, 211, 238, 0.45);
+  fill: rgba(56, 189, 248, 0.16);
+  stroke: rgba(56, 189, 248, 0.45);
   stroke-width: 1;
   transform-box: fill-box;
   transform-origin: center;
@@ -593,8 +593,8 @@
 }
 
 .map-ping-ring.is-delayed {
-  fill: rgba(139, 92, 246, 0.18);
-  stroke: rgba(139, 92, 246, 0.5);
+  fill: rgba(16, 185, 129, 0.16);
+  stroke: rgba(16, 185, 129, 0.48);
   animation-delay: 1.2s;
 }
 
@@ -615,15 +615,15 @@
   bottom: 6px;
   padding: 2px 7px;
   border-radius: 4px;
-  background: rgba(9, 11, 20, 0.85);
+  background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: 0.62rem;
-  color: var(--accent-cyan);
+  color: var(--accent-primary);
 }
 
 .route-glow-line {
-  stroke: var(--accent-primary-soft);
+  stroke: var(--accent-primary);
   stroke-width: 2;
   stroke-dasharray: 6 6;
   animation: dashFlow 2.5s linear infinite;
@@ -631,7 +631,7 @@
 
 .route-stop {
   fill: var(--bg-elevated);
-  stroke: var(--accent-cyan);
+  stroke: var(--accent-primary);
   stroke-width: 2;
 }
 
@@ -678,7 +678,7 @@
   height: 100%;
   width: 55%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent-primary), var(--accent-cyan));
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-emerald));
   animation: queueSweep 2.8s ease-in-out var(--row-delay) infinite;
 }
 
@@ -700,13 +700,13 @@
 }
 
 .contour-line.line-1 {
-  stroke: var(--accent-cyan);
+  stroke: var(--accent-primary);
   opacity: 0.55;
   animation: contourDrift 5s ease-in-out infinite;
 }
 
 .contour-line.line-2 {
-  stroke: var(--accent-primary-soft);
+  stroke: var(--accent-emerald);
   opacity: 0.7;
   animation: contourDrift 5s ease-in-out 1.2s infinite reverse;
 }
@@ -717,7 +717,7 @@
 }
 
 .resort-flag-pin {
-  fill: var(--accent-cyan);
+  fill: var(--accent-emerald);
 }
 
 .resort-flag-pole {
@@ -744,7 +744,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  color: var(--accent-cyan);
+  color: var(--accent-amber);
 }
 
 .canvas-chart-svg {
@@ -757,7 +757,7 @@
 }
 
 .forecast-dash-line {
-  stroke: var(--accent-primary-soft);
+  stroke: var(--accent-primary);
   animation: dashFlow 2.2s linear infinite;
 }
 
@@ -767,7 +767,7 @@
 }
 
 .forecast-anchor {
-  fill: var(--accent-primary-soft);
+  fill: var(--accent-primary);
   animation: softPulse 2.2s ease-in-out infinite;
 }
 
@@ -825,7 +825,7 @@
 .phone-app-tag {
   font-family: var(--font-mono);
   font-size: 0.6rem;
-  color: var(--accent-cyan);
+  color: var(--accent-primary);
   text-transform: uppercase;
 }
 
@@ -857,14 +857,14 @@
 }
 
 .cal-day.is-holiday {
-  background: var(--accent-primary-dim);
-  color: var(--accent-primary-soft);
+  background: var(--accent-amber-dim);
+  color: var(--accent-amber);
   animation: softPulse 3s ease-in-out infinite;
 }
 
 .cal-day.is-today {
-  background: var(--accent-cyan);
-  color: #06070b;
+  background: var(--accent-primary);
+  color: var(--bg-primary);
   font-weight: 700;
 }
 
@@ -886,7 +886,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--accent-cyan);
+  background: var(--accent-emerald);
 }
 
 /* Case Study Modal */
@@ -942,7 +942,7 @@
   font-size: 0.74rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--accent-cyan);
+  color: var(--accent-primary);
   margin-bottom: 0.45rem;
 }
 

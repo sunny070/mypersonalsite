@@ -47,12 +47,12 @@ body {
 
 .skip-link:focus {
   top: 16px;
-  outline: 2px solid var(--accent-cyan);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-cyan);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 3px;
 }
 
@@ -70,7 +70,7 @@ img {
   max-width: 100%;
 }
 
-/* Ambient architectural grid + soft studio violet/blue/cyan depth */
+/* Ambient architectural grid backdrop */
 .app-shell {
   position: relative;
   min-height: 100vh;
@@ -84,45 +84,35 @@ img {
   background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 35%, transparent 100%);
 }
 
 .ambient-glow {
   position: fixed;
-  top: -220px;
+  top: -180px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(1240px, 96vw);
-  height: 540px;
+  width: min(1100px, 95vw);
+  height: 460px;
   pointer-events: none;
   z-index: 0;
   background: radial-gradient(
-      ellipse 52% 60% at 32% 40%,
-      rgba(139, 92, 246, 0.16) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 48% 58% at 68% 45%,
-      rgba(59, 130, 246, 0.14) 0%,
-      rgba(34, 211, 238, 0.07) 45%,
-      transparent 74%
-    );
-  filter: blur(48px);
+    ellipse at center,
+    rgba(56, 189, 248, 0.11) 0%,
+    rgba(16, 185, 129, 0.05) 42%,
+    transparent 74%
+  );
+  filter: blur(40px);
 }
 
 [data-theme='light'] .ambient-glow {
   background: radial-gradient(
-      ellipse 52% 60% at 32% 40%,
-      rgba(124, 58, 237, 0.1) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 48% 58% at 68% 45%,
-      rgba(37, 99, 235, 0.08) 0%,
-      rgba(8, 145, 178, 0.04) 45%,
-      transparent 74%
-    );
+    ellipse at center,
+    rgba(2, 132, 199, 0.09) 0%,
+    rgba(5, 150, 105, 0.04) 42%,
+    transparent 74%
+  );
 }
 
 main {
@@ -148,7 +138,7 @@ main {
 }
 
 .section-header {
-  max-width: 740px;
+  max-width: 720px;
   margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
 }
 
@@ -159,9 +149,9 @@ main {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent-cyan);
+  color: var(--accent-primary);
   margin-bottom: 0.9rem;
 }
 
@@ -169,7 +159,7 @@ main {
   content: '';
   width: 18px;
   height: 1px;
-  background: linear-gradient(90deg, var(--accent-primary), var(--accent-cyan));
+  background: var(--accent-primary);
 }
 
 .section-title {
@@ -194,8 +184,8 @@ main {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: border-color var(--duration-base) var(--ease-out),
     transform var(--duration-base) var(--ease-out),
     background-color var(--duration-base) var(--ease-out),
@@ -232,14 +222,13 @@ main {
 }
 
 .btn--primary {
-  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-blue) 100%);
-  color: #ffffff;
-  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.24);
+  background: var(--text-primary);
+  color: var(--bg-primary);
 }
 
 .btn--primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 12px 30px rgba(59, 130, 246, 0.34);
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.16);
 }
 
 .btn--secondary {
@@ -286,7 +275,7 @@ main {
 
 /* Page Load Transition */
 .page-fade-enter {
-  animation: pageFadeIn 500ms var(--ease-out) both;
+  animation: pageFadeIn 450ms var(--ease-out) both;
 }
 
 @keyframes pageFadeIn {
