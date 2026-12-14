@@ -6,6 +6,7 @@ beforeEach(() => {
   window.history.pushState({}, '', '/');
   global.fetch = jest.fn(() => Promise.reject(new Error('Network disabled in test')));
   window.HTMLElement.prototype.scrollIntoView = jest.fn();
+  window.HTMLCanvasElement.prototype.getContext = jest.fn(() => null);
 });
 
 afterEach(() => {
@@ -17,7 +18,7 @@ async function renderPortfolio() {
   await screen.findByText(/Live GitHub API data is temporarily unavailable/i);
 }
 
-test('renders Sunny Kumar hero, MSeGS experience, and all 8 featured projects', async () => {
+test('renders Sunny Kumar hero, 3D stage, MSeGS experience, and all 8 featured projects', async () => {
   await renderPortfolio();
 
   expect(
@@ -27,6 +28,7 @@ test('renders Sunny Kumar hero, MSeGS experience, and all 8 featured projects', 
     })
   ).toBeInTheDocument();
 
+  expect(screen.getByText(/THE DIGITAL ENGINEER · BUILDING BEYOND CODE/i)).toBeInTheDocument();
   expect(screen.getAllByText(/Sunny Kumar/i).length).toBeGreaterThan(0);
   expect(
     screen.getAllByText(/Mizoram State e-Governance Society/i).length
@@ -40,6 +42,7 @@ test('renders Sunny Kumar hero, MSeGS experience, and all 8 featured projects', 
     /Skill Mizoram/i,
     /Medical Referral Mizoram/i,
     /Ruangphur/i,
+    /Mizoram Startup Mission/i,
     /Recruitment Portal/i,
     /Thenzawl Golf Resort/i,
     /Mizoram Calendar/i,
@@ -57,18 +60,25 @@ test('renders Sunny Kumar hero, MSeGS experience, and all 8 featured projects', 
   expect(within(empexCard).getByText('Laravel')).toBeInTheDocument();
   expect(within(empexCard).getByText('Blade')).toBeInTheDocument();
   expect(within(empexCard).getByText('Livewire')).toBeInTheDocument();
+  expect(within(empexCard).getByText('Production · 23,388 Users')).toBeInTheDocument();
   expect(within(empexCard).queryByText(/Vue\.js/i)).not.toBeInTheDocument();
   expect(within(empexCard).queryByText(/Inertia\.js/i)).not.toBeInTheDocument();
+
+  const ruangphurCard = within(projectsSection)
+    .getByRole('heading', { name: /Ruangphur/i })
+    .closest('article');
+  expect(within(ruangphurCard).getByText('Vue.js')).toBeInTheDocument();
+  expect(within(ruangphurCard).getAllByText('Google Maps API').length).toBeGreaterThan(0);
 });
 
-test('switches hero workbench tabs and filters technical skills', async () => {
+test('switches 3D workstation mode tabs and filters technical skills', async () => {
   await renderPortfolio();
 
-  const growthTab = screen.getByRole('tab', { name: 'growth' });
+  const aiTab = screen.getByRole('tab', { name: 'Python & AI' });
   await act(async () => {
-    fireEvent.click(growthTab);
+    fireEvent.click(aiTab);
   });
-  expect(screen.getByText(/MBA — Sikkim Manipal University/i)).toBeInTheDocument();
+  expect(aiTab).toHaveAttribute('aria-selected', 'true');
 
   const skillsSection = document.getElementById('skills');
   const exploringTab = within(skillsSection).getByRole('tab', { name: /Currently Exploring/i });

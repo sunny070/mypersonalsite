@@ -89,7 +89,7 @@
 .project-category-badge {
   background: var(--accent-primary-dim);
   border: 1px solid var(--accent-primary-border);
-  color: var(--accent-primary);
+  color: var(--accent-primary-soft);
 }
 
 .project-status-badge {
@@ -126,7 +126,7 @@
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--accent-emerald);
+  color: var(--accent-cyan);
   margin-bottom: 0.25rem;
 }
 
@@ -175,23 +175,19 @@
   padding-top: 0.35rem;
 }
 
-/* Bespoke Architectural Previews */
+/* Interactive 3D-Tilt Stage */
 .preview-stage {
   border-radius: var(--radius-md);
   padding: clamp(1rem, 2.5vw, 1.4rem);
   border: 1px solid var(--border-subtle);
   background: var(--bg-secondary);
-  min-height: 270px;
+  min-height: 280px;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   overflow: hidden;
-  transition: transform var(--duration-base) var(--ease-out);
-}
-
-.case-study-card:hover .preview-stage {
-  transform: translateY(-2px);
+  perspective: 1000px;
 }
 
 .preview-stage::after {
@@ -199,25 +195,32 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.65;
+  opacity: 0.75;
 }
 
-.preview-stage--sky::after {
-  background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.14), transparent 65%);
+.preview-stage--sky::after,
+.preview-stage--indigo::after {
+  background: radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.16), transparent 65%);
 }
 
 .preview-stage--emerald::after,
 .preview-stage--teal::after {
-  background: radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.14), transparent 65%);
+  background: radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.15), transparent 65%);
 }
 
 .preview-stage--amber::after {
-  background: radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.14), transparent 65%);
+  background: radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.16), transparent 65%);
 }
 
-.preview-stage--indigo::after,
 .preview-stage--slate::after {
-  background: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.14), transparent 65%);
+  background: radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.14), transparent 65%);
+}
+
+.browser-frame,
+.phone-frame {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+  will-change: transform;
 }
 
 .browser-frame {
@@ -288,7 +291,7 @@
   font-size: 0.66rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--accent-primary);
+  color: var(--accent-cyan);
 }
 
 .canvas-title {
@@ -317,38 +320,19 @@
   height: 5px;
   border-radius: 50%;
   background: var(--accent-emerald);
+  animation: softPulse 2.4s ease-in-out infinite;
 }
 
-.canvas-portal-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.portal-skeleton-hero {
-  padding: 0.75rem;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-code);
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.skeleton-line {
-  display: block;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--border-medium);
-}
-
-.skeleton-line.is-lg {
-  width: 68%;
-}
-
-.skeleton-line.is-sm {
-  width: 44%;
-  opacity: 0.65;
+@keyframes softPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
 }
 
 .portal-modules-grid {
@@ -361,7 +345,7 @@
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.55rem 0.65rem;
+  padding: 0.52rem 0.65rem;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border-subtle);
   background: var(--bg-code);
@@ -377,17 +361,162 @@
 
 .module-box-label {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   color: var(--text-secondary);
 }
 
-.canvas-workflow {
+/* 1. EMPEX API Bridge Animation */
+.anim-empex {
   display: flex;
   flex-direction: column;
+  gap: 0.75rem;
+}
+
+.empex-nodes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-code);
+}
+
+.empex-node {
+  display: inline-flex;
+  align-items: center;
   gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.empex-node .node-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+}
+
+.empex-node.is-accent .node-dot {
+  background: var(--accent-cyan);
+}
+
+.empex-bridge-svg {
+  flex: 1;
+  height: 32px;
+  min-width: 60px;
+}
+
+.bridge-track {
+  stroke: var(--border-medium);
+  stroke-width: 1.5;
+}
+
+.bridge-flow {
+  stroke: var(--accent-cyan);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+  animation: dashFlow 2s linear infinite;
+}
+
+.bridge-packet {
+  fill: var(--accent-primary-soft);
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+/* 2. Skill Mizoram Telemetry Bars */
+.anim-skill {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skill-bars-stage {
+  height: 76px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  gap: 0.45rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-code);
+}
+
+.skill-bar-col {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.skill-bar-fill {
+  width: 100%;
+  height: var(--bar-h);
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, var(--accent-cyan), var(--accent-primary));
+  opacity: 0.85;
+  animation: barBreathe 3.2s ease-in-out var(--bar-delay) infinite;
+}
+
+@keyframes barBreathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  50% {
+    transform: scaleY(0.74);
+    transform-origin: bottom;
+  }
+}
+
+/* 3. Medical Referral Workflow Spine */
+.canvas-workflow.anim-workflow {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-left: 0.35rem;
+}
+
+.workflow-pulse-rail {
+  position: absolute;
+  left: 1.02rem;
+  top: 0.85rem;
+  bottom: 0.85rem;
+  width: 2px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.workflow-pulse-bead {
+  display: block;
+  width: 100%;
+  height: 28%;
+  background: linear-gradient(180deg, transparent, var(--accent-cyan), transparent);
+  animation: railScan 2.6s ease-in-out infinite;
+}
+
+@keyframes railScan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(420%);
+  }
 }
 
 .workflow-node {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -400,36 +529,246 @@
 .workflow-step-num {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: var(--accent-primary);
+  color: var(--accent-cyan);
 }
 
 .workflow-step-label {
   font-size: 0.78rem;
   font-weight: 500;
   color: var(--text-primary);
+  flex: 1;
 }
 
-.workflow-connector {
-  width: 1px;
-  height: 10px;
-  margin-left: 1rem;
-  background: var(--border-medium);
+.workflow-step-ping {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  animation: softPulse 2.4s ease-in-out var(--step-delay) infinite;
 }
 
+/* 4. Ruangphur Interactive Plot Map & Billing Animation */
+.anim-ruangphur,
+.anim-resort {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.map-grid-stage {
+  position: relative;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-code);
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+  overflow: hidden;
+}
+
+.ruangphur-map-svg,
+.resort-contour-svg {
+  width: 100%;
+  height: 82px;
+  display: block;
+}
+
+.map-road-line {
+  stroke: var(--border-medium);
+  stroke-width: 2;
+}
+
+.map-road-line.is-subtle {
+  opacity: 0.45;
+  stroke-width: 1.4;
+}
+
+.map-ping-ring {
+  fill: rgba(34, 211, 238, 0.16);
+  stroke: rgba(34, 211, 238, 0.45);
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapPing 2.8s ease-out infinite;
+}
+
+.map-ping-ring.is-delayed {
+  fill: rgba(139, 92, 246, 0.18);
+  stroke: rgba(139, 92, 246, 0.5);
+  animation-delay: 1.2s;
+}
+
+@keyframes mapPing {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.map-hud-tag {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(9, 11, 20, 0.85);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--accent-cyan);
+}
+
+.route-glow-line {
+  stroke: var(--accent-primary-soft);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  animation: dashFlow 2.5s linear infinite;
+}
+
+.route-stop {
+  fill: var(--bg-elevated);
+  stroke: var(--accent-cyan);
+  stroke-width: 2;
+}
+
+.route-stop.is-end {
+  stroke: var(--accent-emerald);
+}
+
+/* 5. Recruitment Queue Scan */
+.recruit-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.recruit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-code);
+}
+
+.recruit-row-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.recruit-row-bar {
+  flex: 1;
+  max-width: 120px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.recruit-row-progress {
+  display: block;
+  height: 100%;
+  width: 55%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-cyan));
+  animation: queueSweep 2.8s ease-in-out var(--row-delay) infinite;
+}
+
+@keyframes queueSweep {
+  0%,
+  100% {
+    transform: translateX(-20%);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateX(85%);
+    opacity: 1;
+  }
+}
+
+/* 6. Thenzawl Golf Resort Contour Animation */
+.contour-line {
+  stroke-width: 1.6;
+}
+
+.contour-line.line-1 {
+  stroke: var(--accent-cyan);
+  opacity: 0.55;
+  animation: contourDrift 5s ease-in-out infinite;
+}
+
+.contour-line.line-2 {
+  stroke: var(--accent-primary-soft);
+  opacity: 0.7;
+  animation: contourDrift 5s ease-in-out 1.2s infinite reverse;
+}
+
+.contour-line.line-3 {
+  stroke: var(--accent-emerald);
+  opacity: 0.45;
+}
+
+.resort-flag-pin {
+  fill: var(--accent-cyan);
+}
+
+.resort-flag-pole {
+  stroke: var(--text-primary);
+  stroke-width: 1.6;
+}
+
+.resort-flag-banner {
+  fill: var(--accent-primary);
+}
+
+@keyframes contourDrift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+/* 8. Stock ML Forecast Animation */
 .canvas-chart-wrap {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  color: var(--accent-amber);
+  color: var(--accent-cyan);
 }
 
 .canvas-chart-svg {
   width: 100%;
-  height: 92px;
+  height: 98px;
   border-radius: var(--radius-xs);
   background: var(--bg-code);
   border: 1px solid var(--border-subtle);
-  padding: 0.5rem 0.25rem 0;
+  padding: 0.35rem 0.25rem 0;
+}
+
+.forecast-dash-line {
+  stroke: var(--accent-primary-soft);
+  animation: dashFlow 2.2s linear infinite;
+}
+
+.forecast-divider {
+  stroke: var(--border-medium);
+  stroke-dasharray: 3 3;
+}
+
+.forecast-anchor {
+  fill: var(--accent-primary-soft);
+  animation: softPulse 2.2s ease-in-out infinite;
 }
 
 .canvas-modules-row {
@@ -448,7 +787,7 @@
   color: var(--text-secondary);
 }
 
-/* Android Phone Preview */
+/* 7. Android Phone Preview */
 .phone-frame {
   width: min(230px, 100%);
   border-radius: 24px;
@@ -486,7 +825,7 @@
 .phone-app-tag {
   font-family: var(--font-mono);
   font-size: 0.6rem;
-  color: var(--accent-primary);
+  color: var(--accent-cyan);
   text-transform: uppercase;
 }
 
@@ -518,13 +857,14 @@
 }
 
 .cal-day.is-holiday {
-  background: var(--accent-amber-dim);
-  color: var(--accent-amber);
+  background: var(--accent-primary-dim);
+  color: var(--accent-primary-soft);
+  animation: softPulse 3s ease-in-out infinite;
 }
 
 .cal-day.is-today {
-  background: var(--accent-primary);
-  color: var(--bg-primary);
+  background: var(--accent-cyan);
+  color: #06070b;
   font-weight: 700;
 }
 
@@ -546,7 +886,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--accent-emerald);
+  background: var(--accent-cyan);
 }
 
 /* Case Study Modal */
@@ -554,7 +894,7 @@
   position: fixed;
   inset: 0;
   z-index: 1500;
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(0, 0, 0, 0.74);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -602,7 +942,7 @@
   font-size: 0.74rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--accent-primary);
+  color: var(--accent-cyan);
   margin-bottom: 0.45rem;
 }
 
