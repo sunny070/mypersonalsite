@@ -102,3 +102,19 @@
   border-color: var(--accent-primary-border);
   transform: translateY(-2px);
 }
+
+@media (max-width: 560px) {
+  .footer-brand {
+    align-items: flex-start;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .floating-top-btn {
+    right: 1rem;
+    bottom: 1rem;
+  }
+}

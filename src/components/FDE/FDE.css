@@ -315,9 +315,10 @@
 
 .fde-cap-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.6rem;
+  gap: 0.5rem 0.6rem;
   margin-bottom: 0.2rem;
 }
 
@@ -420,6 +421,16 @@
 
   .fde-capabilities-grid,
   .fde-usecases-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fde-stage-inspector {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .fde-stepper-nodes {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

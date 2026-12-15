@@ -159,7 +159,14 @@
   display: none;
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 1200px) {
+  .nav-link {
+    padding: 0.4rem 0.62rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 1120px) {
   .desktop-nav,
   .nav-resume-btn,
   .nav-cta-btn {
@@ -238,9 +245,15 @@
 
   .mobile-drawer-actions {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
     padding-top: 1rem;
     border-top: 1px solid var(--border-subtle);
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-role {
+    display: none;
   }
 }

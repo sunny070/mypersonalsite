@@ -32,6 +32,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.35rem;
+  min-width: 0;
 }
 
 .github-stats-strip {
@@ -191,8 +192,10 @@
 
 .repos-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .repos-header h3 {
@@ -285,6 +288,16 @@
 
 @media (max-width: 600px) {
   .repos-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .github-stats-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contrib-card {
+    padding: 1rem;
   }
 }

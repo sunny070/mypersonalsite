@@ -5,6 +5,11 @@
   align-items: start;
 }
 
+.contact-info-col,
+.contact-form-card {
+  min-width: 0;
+}
+
 .contact-info-col .section-subtitle {
   margin-bottom: 1.75rem;
 }
@@ -126,8 +131,10 @@
 
 .label-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.35rem;
 }
 
 .char-count {
@@ -227,16 +234,22 @@
 
 @media (max-width: 900px) {
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 560px) {
   .form-row-two {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .form-submit-btn {
     width: 100%;
+  }
+}
+
+@media (max-width: 460px) {
+  .channel-card {
+    flex-wrap: wrap;
   }
 }

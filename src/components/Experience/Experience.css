@@ -160,10 +160,14 @@
 
 @media (max-width: 640px) {
   .timeline-item {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .timeline-marker {
     display: none;
+  }
+
+  .timeline-card {
+    padding: 1.15rem;
   }
 }

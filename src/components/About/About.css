@@ -5,6 +5,11 @@
   align-items: start;
 }
 
+.about-narrative,
+.about-pillars {
+  min-width: 0;
+}
+
 .about-narrative {
   display: flex;
   flex-direction: column;
@@ -104,12 +109,12 @@
 
 @media (max-width: 900px) {
   .about-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 560px) {
   .about-callout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

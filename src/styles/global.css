@@ -9,6 +9,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-height) + 24px);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -19,7 +20,7 @@ body {
   line-height: 1.65;
   color: var(--text-primary);
   background-color: var(--bg-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color var(--duration-base) var(--ease-out),
     color var(--duration-base) var(--ease-out);
 }
@@ -74,6 +75,7 @@ img {
 .app-shell {
   position: relative;
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 .ambient-backdrop {
@@ -181,6 +183,7 @@ main {
 /* Shared Surface & Button Primitives */
 .surface-card {
   position: relative;
+  min-width: 0;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);

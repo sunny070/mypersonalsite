@@ -58,9 +58,11 @@
 
 .case-study-visual {
   width: 100%;
+  min-width: 0;
 }
 
 .case-study-content {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.95rem;
@@ -259,6 +261,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  min-width: 0;
+  flex: 1;
   padding: 0.2rem 0.6rem;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border-subtle);
@@ -269,6 +273,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.browser-url span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .browser-canvas {
@@ -991,11 +1000,78 @@
 
 @media (max-width: 920px) {
   .case-study-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .case-study-card.is-reversed .case-study-visual,
   .case-study-card.is-reversed .case-study-content {
     order: initial;
+  }
+}
+
+@media (max-width: 560px) {
+  .preview-stage {
+    min-height: 220px;
+    padding: 0.75rem;
+  }
+
+  .browser-canvas {
+    padding: 0.85rem;
+  }
+
+  .canvas-header {
+    flex-wrap: wrap;
+  }
+
+  .empex-nodes {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+
+  .empex-bridge-svg {
+    width: 100%;
+    height: 24px;
+  }
+
+  .portal-modules-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .recruit-row {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .recruit-row-bar {
+    max-width: none;
+    width: 100%;
+  }
+
+  .case-study-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .project-modal-backdrop {
+    padding: 0.75rem;
+  }
+
+  .project-modal-header,
+  .project-modal-body,
+  .project-modal-footer {
+    padding: 1rem;
+  }
+
+  .project-modal-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .modal-footer-links {
+    flex-wrap: wrap;
+  }
+
+  .modal-footer-links .btn {
+    flex: 1;
   }
 }

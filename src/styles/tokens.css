@@ -51,7 +51,7 @@
   /* Spacing & Layout */
   --container-max: 1180px;
   --nav-height: 68px;
-  --section-space: clamp(5rem, 9vw, 8rem);
+  --section-space: clamp(3.5rem, 8vw, 7.5rem);
 
   /* Radii */
   --radius-xs: 6px;
