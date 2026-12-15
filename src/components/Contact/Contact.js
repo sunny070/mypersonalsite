@@ -14,6 +14,9 @@ import {
 } from '../icons/Icons';
 import './Contact.css';
 
+// Public by design: Web3Forms keys only deliver to the owner's inbox.
+const WEB3FORMS_KEY = '818923fe-2152-44bf-8485-26e9fe3d87f5';
+
 const INITIAL_VALUES = {
   name: '',
   email: '',
@@ -54,7 +57,9 @@ export default function Contact() {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [touched, setTouched] = useState({});
   const [errors, setErrors] = useState({});
-  const [submittedPayload, setSubmittedPayload] = useState(null);
+  const [sentName, setSentName] = useState(null);
+  const [sending, setSending] = useState(false);
+  const [sendErrorHref, setSendErrorHref] = useState(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleChange = (event) => {
@@ -74,8 +79,9 @@ export default function Contact() {
     setErrors(validateForm(values));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    if (sending) return;
     const allTouched = { name: true, email: true, subject: true, message: true };
     setTouched(allTouched);
 
@@ -98,10 +104,34 @@ export default function Contact() {
       `Name: ${payload.name}\nEmail: ${payload.email}\n\n${payload.message}`
     );
 
-    setSubmittedPayload({
-      ...payload,
-      mailtoHref: `mailto:${PROFILE.email}?subject=${mailSubject}&body=${mailBody}`,
-    });
+    setSending(true);
+    setSendErrorHref(null);
+    let sent = false;
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          ...payload,
+          access_key: WEB3FORMS_KEY,
+          subject: `[Portfolio] ${payload.subject}`,
+          from_name: payload.name,
+        }),
+      });
+      sent = (await res.json()).success === true;
+    } catch {
+      sent = false;
+    }
+    setSending(false);
+
+    if (!sent) {
+      // Keep what they typed; offer their email app as a fallback.
+      setSendErrorHref(`mailto:${PROFILE.email}?subject=${mailSubject}&body=${mailBody}`);
+      return;
+    }
+
+    window.dataLayer?.push({ event: 'generate_lead', inquiry_type: payload.subject });
+    setSentName(payload.name);
     setValues(INITIAL_VALUES);
     setTouched({});
     setErrors({});
@@ -217,27 +247,22 @@ export default function Contact() {
           </div>
 
           <div className="surface-card contact-form-card">
-            {submittedPayload ? (
+            {sentName ? (
               <div className="form-success-state" role="status">
                 <div className="success-badge">
                   <CheckIcon size={20} />
                 </div>
-                <h3>Message Ready to Send</h3>
+                <h3>Message Sent</h3>
                 <p>
-                  Thank you, <strong>{submittedPayload.name}</strong>. Your inquiry has been
-                  validated and prepared for <strong>{PROFILE.email}</strong>. Click below to open
-                  it in your email client, or write another message.
+                  Thank you, <strong>{sentName}</strong>. Your message has reached my inbox and I
+                  will get back to you soon.
                 </p>
 
                 <div className="success-actions">
-                  <a href={submittedPayload.mailtoHref} className="btn btn--primary">
-                    <MailIcon size={16} />
-                    <span>Open Email Client</span>
-                  </a>
                   <button
                     type="button"
                     className="btn btn--secondary"
-                    onClick={() => setSubmittedPayload(null)}
+                    onClick={() => setSentName(null)}
                   >
                     Send Another Note
                   </button>
@@ -247,7 +272,7 @@ export default function Contact() {
               <form className="contact-form" onSubmit={handleSubmit} noValidate>
                 <div className="form-header">
                   <h3>Send a Message</h3>
-                  <p>All fields are validated before dispatch.</p>
+                  <p>Goes straight to my inbox.</p>
                 </div>
 
                 <div className="form-row-two">
@@ -349,8 +374,20 @@ export default function Contact() {
                   )}
                 </div>
 
-                <button type="submit" className="btn btn--primary form-submit-btn">
-                  <span>Compose Inquiry</span>
+                {sendErrorHref && (
+                  <p className="field-error" role="alert">
+                    Message could not be sent right now.{' '}
+                    <a href={sendErrorHref}>Send it from your email app instead</a>.
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  className="btn btn--primary form-submit-btn"
+                  disabled={sending}
+                  aria-busy={sending}
+                >
+                  <span>{sending ? 'Sending…' : 'Send Message'}</span>
                   <ArrowRightIcon size={16} />
                 </button>
               </form>

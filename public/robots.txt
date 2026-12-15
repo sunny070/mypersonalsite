@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mypersonalsitee.vercel.app/sitemap.xml

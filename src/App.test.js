@@ -133,10 +133,10 @@ test('filters projects and opens/closes case study modal', async () => {
   });
 });
 
-test('validates contact form fields and composes valid inquiry', async () => {
+test('validates contact form, keeps message on send failure, then sends via Web3Forms', async () => {
   await renderPortfolio();
 
-  const submitBtn = screen.getByRole('button', { name: /Compose Inquiry/i });
+  const submitBtn = screen.getByRole('button', { name: /Send Message/i });
 
   await act(async () => {
     fireEvent.click(submitBtn);
@@ -156,15 +156,31 @@ test('validates contact form fields and composes valid inquiry', async () => {
     });
   });
 
+  // Network fails (default mock): message is kept and a mailto fallback is offered.
   await act(async () => {
     fireEvent.click(submitBtn);
   });
 
-  expect(screen.getByRole('heading', { name: /Message Ready to Send/i })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: /Open Email Client/i })).toHaveAttribute(
-    'href',
-    expect.stringContaining('mailto:sunnykumark070@gmail.com')
+  expect(
+    await screen.findByRole('link', { name: /Send it from your email app instead/i })
+  ).toHaveAttribute('href', expect.stringContaining('mailto:sunnykumark070@gmail.com'));
+  expect(screen.getByLabelText(/^Name$/i)).toHaveValue('Recruiter Name');
+
+  // Web3Forms accepts it.
+  global.fetch = jest.fn(() =>
+    Promise.resolve({ ok: true, json: () => Promise.resolve({ success: true }) })
   );
+  await act(async () => {
+    fireEvent.click(submitBtn);
+  });
+
+  expect(await screen.findByRole('heading', { name: /Message Sent/i })).toBeInTheDocument();
+  const [url, options] = global.fetch.mock.calls[0];
+  expect(url).toBe('https://api.web3forms.com/submit');
+  const body = JSON.parse(options.body);
+  expect(body.access_key).toBeTruthy();
+  expect(body.subject).toBe('[Portfolio] Software Engineering Opportunity');
+  expect(body.email).toBe('recruiter@example.com');
 });
 
 test('renders live GitHub stats, heatmap, and repositories when API succeeds', async () => {

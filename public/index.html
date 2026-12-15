@@ -2,7 +2,9 @@
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="%PUBLIC_URL%/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#09090b" />
 
@@ -12,6 +14,7 @@
       content="Building software that solves real-world business problems. Portfolio of Sunny Kumar, Full Stack Software Engineer at MSeGS specializing in Laravel, PHP, Vue.js, Livewire, MySQL, APIs, and exploring AI &amp; Forward Deployed Engineering."
     />
     <meta name="author" content="Sunny Kumar" />
+    <meta name="google-site-verification" content="7UjdI8GjDvY-PyDH4vMXNId8wcTdZaZyo6IwTh2pnqM" />
     <meta
       name="keywords"
       content="Sunny Kumar, Software Engineer, Full Stack Developer, Laravel Developer, Vue.js, Inertia.js, Livewire, PHP, MySQL, MSeGS, Mizoram"
@@ -29,6 +32,10 @@
       content="Software Engineer building production government &amp; enterprise platforms with Laravel, PHP, Vue.js, Inertia.js, Livewire, and MySQL."
     />
     <meta property="og:site_name" content="Sunny Kumar Portfolio" />
+    <meta property="og:image" content="https://mypersonalsitee.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sunny Kumar — Full Stack Software Engineer" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -40,6 +47,7 @@
       name="twitter:description"
       content="Software Engineer at MSeGS building production web applications with Laravel, Vue.js, Inertia.js, Livewire, and MySQL."
     />
+    <meta name="twitter:image" content="https://mypersonalsitee.vercel.app/og-image.jpg" />
 
     <link rel="canonical" href="https://mypersonalsitee.vercel.app/" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
@@ -74,6 +82,20 @@
           "https://www.linkedin.com/in/sunny-kumar-35877a16a/"
         ]
       }
+    </script>
+
+    <!-- Google Tag Manager (skipped on localhost so dev visits aren't counted) -->
+    <script>
+      (function () {
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K3N64MMK';
+        document.head.appendChild(s);
+      })();
     </script>
   </head>
   <body>

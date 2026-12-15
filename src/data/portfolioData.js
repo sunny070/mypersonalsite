@@ -1,4 +1,4 @@
-import portrait from '../image/pro.png';
+import portrait from '../image/pro.webp';
 import resumePdf from '../components/Resume.pdf';
 
 export const PROFILE = {
