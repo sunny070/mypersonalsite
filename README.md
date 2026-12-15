@@ -32,4 +32,4 @@ All text, projects, experience, and education live in [`src/data/portfolioData.j
 
 ## Analytics
 
-Google tag `GTM-K3N64MMK` (sends to GA4 `G-GMR1XPPRGL`) is loaded from [`public/index.html`](public/index.html) and skipped on localhost. A successful contact form send fires a GA4 `generate_lead` event.
+Google Tag Manager `GTM-W4PXPRH8` is loaded from [`public/index.html`](public/index.html) and skipped on localhost. GA4 (`G-GMR1XPPRGL`) and any other trackers are configured inside the container. A successful contact form send pushes `{ event: 'generate_lead' }` to the dataLayer.

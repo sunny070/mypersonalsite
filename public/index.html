@@ -84,18 +84,17 @@
       }
     </script>
 
-    <!-- Google tag → GA4 G-GMR1XPPRGL (skipped on localhost so dev visits aren't counted) -->
+    <!-- Google Tag Manager; GA4 and other tags are configured in the container (skipped on localhost) -->
     <script>
-      (function () {
-        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function () { window.dataLayer.push(arguments); };
-        window.gtag('js', new Date());
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K3N64MMK';
-        document.head.appendChild(s);
-      })();
+      (function (w, d, s, l, i) {
+        if (w.location.hostname === 'localhost' || w.location.hostname === '127.0.0.1') return;
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-W4PXPRH8');
     </script>
   </head>
   <body>
