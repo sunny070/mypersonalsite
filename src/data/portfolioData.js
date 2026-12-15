@@ -4,11 +4,11 @@ import resumePdf from '../components/Resume.pdf';
 export const PROFILE = {
   name: 'Sunny Kumar',
   initials: 'SK',
-  conceptBadge: 'THE DIGITAL ENGINEER · BUILDING BEYOND CODE',
-  title: 'Software Engineer | Full Stack Developer | Laravel & Vue.js Specialist',
+  title: 'Full Stack Software Engineer | AI & Forward Deployed Engineering Enthusiast',
+  tagline: 'Building software that solves real-world business problems.',
   heroHeadline: 'Building Digital Experiences That Make an Impact.',
   heroIntro:
-    'Software Engineer at Mizoram State e-Governance Society (MSeGS) since June 2022. I design, build, and maintain production-grade government portals and enterprise web platforms with Laravel, PHP, Vue.js, Inertia.js, Livewire, and MySQL.',
+    'Building software that solves real-world business problems. Software Engineer at Mizoram State e-Governance Society (MSeGS) since June 2022, delivering production government and enterprise platforms with Laravel, PHP, Vue.js, Inertia.js, Livewire, and MySQL.',
   availabilityText: 'Software Engineer @ MSeGS · Since June 2022',
   location: 'Aizawl, Mizoram, India',
   email: 'sunnykumark070@gmail.com',
@@ -373,6 +373,183 @@ export const PROJECTS = [
     },
   },
 ];
+
+export const FDE_DATA = {
+  eyebrow: 'Forward Deployed Engineering',
+  title: 'Beyond Code. Into Real-World Solutions.',
+  subtitle:
+    'Developing expertise in Forward Deployed Engineering alongside my full-time Full Stack Software Engineering work—bridging real stakeholder workflows, production systems, APIs, and emerging AI applications.',
+  capabilities: [
+    {
+      id: 'fullstack',
+      title: 'Full Stack Development',
+      badge: 'Production Core',
+      tone: 'primary',
+      icon: 'code',
+      description:
+        'End-to-end web application delivery across PHP, Laravel, Blade, Livewire, Vue.js, Inertia.js, and Tailwind CSS.',
+    },
+    {
+      id: 'apis',
+      title: 'API & Third-Party Integrations',
+      badge: 'Production Core',
+      tone: 'primary',
+      icon: 'api',
+      description:
+        'Connecting external platforms reliably with OAuth2 (DigiLocker), REST APIs, NCS upgrades, and Google Maps API.',
+    },
+    {
+      id: 'database',
+      title: 'Database & Backend Engineering',
+      badge: 'Production Core',
+      tone: 'emerald',
+      icon: 'mysql',
+      description:
+        'Normalized MySQL schema design, legacy data migration, validation rules, and SQL query optimization.',
+    },
+    {
+      id: 'deployment',
+      title: 'Deployment & Production Problem-Solving',
+      badge: 'Production Core',
+      tone: 'emerald',
+      icon: 'terminal',
+      description:
+        'Coordinating production launches, cross-team rollouts, data exports, and post-release support.',
+    },
+    {
+      id: 'automation',
+      title: 'Business Workflow Automation',
+      badge: 'Applied Engineering',
+      tone: 'primary',
+      icon: 'layers',
+      description:
+        'Digitizing multi-step manual departmental approvals, tracking, and citizen registrations into auditable flows.',
+    },
+    {
+      id: 'ai',
+      title: 'Python & AI/LLM Applications',
+      badge: 'Developing Expertise',
+      tone: 'amber',
+      icon: 'spark',
+      description:
+        'Building on Python ML experience while actively learning LLM integration, RAG pipelines, and Agentic AI.',
+    },
+  ],
+  workflowSteps: [
+    {
+      id: 'problem',
+      step: '01',
+      title: 'Business Problem',
+      shortTitle: 'Business Problem',
+      summary:
+        'Start from the operational bottleneck—slow manual approvals, fragmented records, or disconnected citizen services—before writing code.',
+      deliverables: ['Identify manual friction', 'Define operational constraints', 'Clarify real users'],
+      grounding: 'Example: Paper-heavy employment registration or outside-state medical referrals.',
+    },
+    {
+      id: 'requirements',
+      step: '02',
+      title: 'Understand Requirements',
+      shortTitle: 'Understand Requirements',
+      summary:
+        'Collaborate directly with domain stakeholders to map edge cases, verification stages, data formats, and compliance needs.',
+      deliverables: ['Stakeholder discovery', 'Approval-tier mapping', 'Data validation rules'],
+      grounding: 'Example: Aligning District Screening Committees and Medical Referral Board tiers.',
+    },
+    {
+      id: 'design',
+      step: '03',
+      title: 'Design Solution',
+      shortTitle: 'Design Solution',
+      summary:
+        'Architect relational MySQL schemas, clean REST/OAuth2 integration boundaries, and intuitive responsive UIs tailored to end users.',
+      deliverables: ['Relational DB design', 'API contract planning', 'Responsive UX flows'],
+      grounding: 'Example: Structuring EMPEX data exports and Ruangphur map-tracking views.',
+    },
+    {
+      id: 'build',
+      step: '04',
+      title: 'Build & Integrate',
+      shortTitle: 'Build & Integrate',
+      summary:
+        'Implement maintainable backend services, frontend interfaces, and third-party API connectors with clean validation.',
+      deliverables: ['Laravel / Vue implementation', 'OAuth2 & REST connectors', 'Data migration & cleaning'],
+      grounding: 'Example: DigiLocker OAuth2 integration, NCS API upgrades, and Google Maps tracking.',
+    },
+    {
+      id: 'deploy',
+      step: '05',
+      title: 'Deploy',
+      shortTitle: 'Deploy',
+      summary:
+        'Ship tested releases to production environments cleanly, coordinate cross-functional rollouts, and monitor system stability.',
+      deliverables: ['Production release checks', 'SQL performance tuning', 'Post-release support'],
+      grounding: 'Example: Production maintenance and rollouts across live MSeGS portals.',
+    },
+    {
+      id: 'measure',
+      step: '06',
+      title: 'Measure Impact',
+      shortTitle: 'Measure Impact',
+      summary:
+        'Evaluate real adoption, turnaround speed, data accuracy, and operational feedback to guide continuous iteration.',
+      deliverables: ['User adoption tracking', 'Reporting & data exports', 'Iterative improvements'],
+      grounding: 'Example: Supporting 23,388 registered users on EMPEX and transparent portal tracking.',
+    },
+  ],
+  useCases: [
+    {
+      id: 'uc-recruitment',
+      title: 'Digital Recruitment & Employment Platforms',
+      status: 'Production · Completed',
+      category: 'production',
+      tone: 'emerald',
+      summary:
+        'End-to-end citizen registration, vacancy publishing, sponsorship management, and structured departmental exports across EMPEX (23,388 users) and Recruitment Portal.',
+      stack: ['Laravel', 'Livewire', 'MySQL', 'DigiLocker OAuth2'],
+    },
+    {
+      id: 'uc-medical',
+      title: 'Medical Referral Workflow Digitization',
+      status: 'Production · Completed',
+      category: 'production',
+      tone: 'emerald',
+      summary:
+        'Transforming provisional outside-state medical referral approvals into structured digital workflows across District Screening Committees and the Medical Referral Board.',
+      stack: ['Production Web Workflow', 'Multi-Tier Review'],
+    },
+    {
+      id: 'uc-analytics',
+      title: 'Employee Analytics Dashboards',
+      status: 'Concept · In Exploration',
+      category: 'concept',
+      tone: 'amber',
+      summary:
+        'Conceptual analytical interface exploring how SQL-backed operational records, workforce metrics, and export pipelines can surface real-time team and service insights.',
+      stack: ['Concept', 'SQL Analytics', 'Data Visualization'],
+    },
+    {
+      id: 'uc-resume-ai',
+      title: 'AI-Powered Resume Analysis',
+      status: 'Concept · Under Development',
+      category: 'concept',
+      tone: 'amber',
+      summary:
+        'Prototype concept applying Python and LLM/RAG extraction patterns to parse candidate profiles, highlight verified technical evidence, and summarize role alignment.',
+      stack: ['Python', 'LLMs', 'RAG (Developing)'],
+    },
+    {
+      id: 'uc-automation',
+      title: 'Business Process Automation Using APIs & AI',
+      status: 'Production APIs · AI Exploring',
+      category: 'hybrid',
+      tone: 'primary',
+      summary:
+        'Bridging proven cross-department REST & OAuth2 API integrations with emerging LLM-assisted workflow routing and automated document checks.',
+      stack: ['REST APIs', 'OAuth2', 'Agentic AI (Exploring)'],
+    },
+  ],
+};
 
 export const EXPERIENCE = [
   {

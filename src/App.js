@@ -8,6 +8,7 @@ import Hero from './components/Hero/Hero';
 import About from './components/About/About';
 import Skills from './components/Skills/Skills';
 import Projects from './components/Projects/Projects';
+import FDE from './components/FDE/FDE';
 import Experience from './components/Experience/Experience';
 import Education from './components/Education/Education';
 import GitHubActivity from './components/GitHubActivity/GitHubActivity';
@@ -19,6 +20,7 @@ const SECTION_IDS = [
   'about',
   'skills',
   'projects',
+  'fde',
   'experience',
   'education',
   'github',
@@ -30,6 +32,7 @@ const ROUTE_TO_SECTION = {
   '/skills': 'skills',
   '/workexperience': 'experience',
   '/personalproject': 'projects',
+  '/fde': 'fde',
 };
 
 function PortfolioShell() {
@@ -69,6 +72,7 @@ function PortfolioShell() {
         <About />
         <Skills />
         <Projects />
+        <FDE />
         <Experience />
         <Education />
         <GitHubActivity />
@@ -91,6 +95,7 @@ export default function App() {
         <Route path="/skills" element={<PortfolioShell />} />
         <Route path="/workexperience" element={<PortfolioShell />} />
         <Route path="/personalproject" element={<PortfolioShell />} />
+        <Route path="/fde" element={<PortfolioShell />} />
         <Route path="*" element={<PortfolioShell />} />
       </Routes>
     </Router>

@@ -7,6 +7,7 @@ const QUICK_LINKS = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'fde', label: 'FDE' },
   { id: 'experience', label: 'Experience' },
   { id: 'education', label: 'Education' },
   { id: 'github', label: 'GitHub' },
@@ -37,7 +38,7 @@ export default function Footer({ showBackToTop }) {
             <div>
               <p className="footer-name">{PROFILE.name}</p>
               <p className="footer-tagline">
-                Software Engineer · Full Stack Developer · Laravel &amp; Vue.js Specialist
+                {PROFILE.title} · {PROFILE.tagline}
               </p>
             </div>
           </div>

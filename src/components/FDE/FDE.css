@@ -1,0 +1,425 @@
+.fde-workflow-card {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.fde-workflow-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.fde-workflow-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.workflow-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 0 4px var(--accent-emerald-dim);
+}
+
+.fde-workflow-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.workflow-counter {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.workflow-toggle-btn {
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  transition: color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.workflow-toggle-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-primary-border);
+}
+
+/* Interactive Stepper Pipeline */
+.fde-stepper-wrap {
+  position: relative;
+  padding-block: 0.35rem;
+}
+
+.fde-stepper-track {
+  position: absolute;
+  left: 2.5rem;
+  right: 2.5rem;
+  top: 26px;
+  height: 2px;
+  background: var(--border-subtle);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fde-stepper-track-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-emerald));
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+  transition: width 420ms var(--ease-out);
+}
+
+.fde-stepper-nodes {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.fde-node-btn {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.25rem;
+  color: var(--text-muted);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.fde-node-ring {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-elevated);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: transform var(--duration-fast) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.fde-node-btn:hover .fde-node-ring {
+  border-color: var(--accent-primary-border);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.fde-node-btn.is-completed .fde-node-ring {
+  border-color: var(--accent-emerald-border);
+  background: var(--accent-emerald-dim);
+  color: var(--accent-emerald);
+}
+
+.fde-node-btn.is-active .fde-node-ring {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-dim);
+  color: var(--text-primary);
+  box-shadow: 0 0 0 5px var(--accent-primary-dim), 0 0 18px rgba(56, 189, 248, 0.25);
+  transform: scale(1.06);
+}
+
+.fde-node-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.fde-node-btn.is-active .fde-node-title {
+  color: var(--text-primary);
+}
+
+.fde-node-arrow {
+  margin-top: 14px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.fde-node-arrow.is-active {
+  color: var(--accent-emerald);
+}
+
+/* Stage Inspector Panel */
+.fde-stage-inspector {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 1.5rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-code);
+}
+
+.inspector-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.inspector-badge {
+  padding: 0.2rem 0.58rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-primary-border);
+  background: var(--accent-primary-dim);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--accent-primary);
+}
+
+.inspector-title-row h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.inspector-summary {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 0.55rem;
+}
+
+.inspector-grounding {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent-emerald);
+}
+
+.inspector-deliverables {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.deliverables-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.inspector-deliverables ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.inspector-deliverables li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.inspector-deliverables svg {
+  color: var(--accent-emerald);
+  flex-shrink: 0;
+}
+
+/* Subsections */
+.fde-subsection {
+  margin-top: 3rem;
+}
+
+.fde-subhead {
+  max-width: 640px;
+  margin-bottom: 1.5rem;
+}
+
+.fde-subhead h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.fde-subhead p {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.fde-capabilities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.fde-cap-card {
+  padding: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  overflow: hidden;
+}
+
+.fde-cap-card::before,
+.fde-usecase-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--spotlight-color),
+    transparent 75%
+  );
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.fde-cap-card:hover::before,
+.fde-usecase-card:hover::before {
+  opacity: 1;
+}
+
+.fde-cap-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.2rem;
+}
+
+.fde-cap-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.fde-cap-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.58;
+}
+
+/* Use Cases */
+.fde-usecases-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.fde-usecases-header .fde-subhead {
+  margin-bottom: 0;
+}
+
+.fde-usecases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.fde-usecase-card {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow: hidden;
+}
+
+.fde-usecase-card--amber {
+  border-style: dashed;
+  border-color: var(--accent-amber-border);
+}
+
+.usecase-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.usecase-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.usecase-summary {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.62;
+  flex: 1;
+}
+
+@media (max-width: 960px) {
+  .fde-capabilities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fde-stepper-track,
+  .fde-node-arrow {
+    display: none;
+  }
+
+  .fde-stepper-nodes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .fde-stage-inspector {
+    grid-template-columns: 1fr;
+  }
+
+  .inspector-deliverables {
+    padding-left: 0;
+    padding-top: 1rem;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+  }
+}
+
+@media (max-width: 640px) {
+  .fde-stepper-nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fde-capabilities-grid,
+  .fde-usecases-grid {
+    grid-template-columns: 1fr;
+  }
+}

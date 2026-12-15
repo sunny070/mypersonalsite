@@ -27,6 +27,13 @@ test('renders Sunny Kumar hero, workbench card, MSeGS experience, and all featur
     })
   ).toBeInTheDocument();
 
+  expect(
+    screen.getAllByText(/Full Stack Software Engineer \| AI & Forward Deployed Engineering Enthusiast/i)
+      .length
+  ).toBeGreaterThan(0);
+  expect(
+    screen.getAllByText(/Building software that solves real-world business problems\./i).length
+  ).toBeGreaterThan(0);
   expect(screen.getAllByText(/Sunny Kumar/i).length).toBeGreaterThan(0);
   expect(
     screen.getAllByText(/Mizoram State e-Governance Society/i).length
@@ -214,6 +221,35 @@ test('renders live GitHub stats, heatmap, and repositories when API succeeds', a
   expect(
     within(githubSection).getByText(/42 public contributions recorded/i)
   ).toBeInTheDocument();
+});
+
+test('renders FDE section, steps through interactive workflow, and filters use cases', async () => {
+  await renderPortfolio();
+
+  const fdeSection = document.getElementById('fde');
+  expect(fdeSection).toBeInTheDocument();
+  expect(
+    within(fdeSection).getByRole('heading', {
+      name: /Beyond Code\. Into Real-World Solutions\./i,
+    })
+  ).toBeInTheDocument();
+
+  const measureTab = within(fdeSection).getByRole('tab', { name: /Measure Impact/i });
+  await act(async () => {
+    fireEvent.click(measureTab);
+  });
+  expect(within(fdeSection).getByText(/Stage 06/i)).toBeInTheDocument();
+  expect(within(fdeSection).getByText(/23,388 registered users on EMPEX/i)).toBeInTheDocument();
+
+  const conceptFilter = within(fdeSection).getByRole('tab', { name: /Concepts & Exploring/i });
+  await act(async () => {
+    fireEvent.click(conceptFilter);
+  });
+
+  expect(within(fdeSection).getByText(/AI-Powered Resume Analysis/i)).toBeInTheDocument();
+  expect(
+    within(fdeSection).queryByText(/Digital Recruitment & Employment Platforms/i)
+  ).not.toBeInTheDocument();
 });
 
 test('toggles dark and light theme', async () => {
