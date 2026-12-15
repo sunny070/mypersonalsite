@@ -130,7 +130,7 @@ export default function Contact() {
       return;
     }
 
-    window.dataLayer?.push({ event: 'generate_lead', inquiry_type: payload.subject });
+    window.gtag?.('event', 'generate_lead', { inquiry_type: payload.subject });
     setSentName(payload.name);
     setValues(INITIAL_VALUES);
     setTouched({});
