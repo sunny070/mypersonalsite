@@ -12,7 +12,6 @@ export const PROFILE = {
   availabilityText: 'Software Engineer @ MSeGS · Since June 2022',
   location: 'Aizawl, Mizoram, India',
   email: 'sunnykumark070@gmail.com',
-  phone: '+91 986-373-6583',
   githubUsername: 'sunny070',
   githubUrl: 'https://github.com/sunny070',
   linkedinUrl: 'https://www.linkedin.com/in/sunny-kumar-35877a16a/',

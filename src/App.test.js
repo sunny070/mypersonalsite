@@ -136,6 +136,9 @@ test('filters projects and opens/closes case study modal', async () => {
 test('validates contact form, keeps message on send failure, then sends via Web3Forms', async () => {
   await renderPortfolio();
 
+  // Phone number intentionally not published on the site.
+  expect(document.querySelector('a[href^="tel:"]')).toBeNull();
+
   const submitBtn = screen.getByRole('button', { name: /Send Message/i });
 
   await act(async () => {

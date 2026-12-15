@@ -10,7 +10,6 @@ import {
   LinkedInIcon,
   MailIcon,
   MapPinIcon,
-  PhoneIcon,
 } from '../icons/Icons';
 import './Contact.css';
 
@@ -186,22 +185,6 @@ export default function Contact() {
                   <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
-
-              <a
-                href={`tel:${PROFILE.phone.replace(/[^+\d]/g, '')}`}
-                className="surface-card surface-card--interactive channel-card channel-link"
-              >
-                <div className="channel-left">
-                  <span className="channel-icon">
-                    <PhoneIcon size={18} />
-                  </span>
-                  <div>
-                    <span className="channel-label">Phone</span>
-                    <span className="channel-value">{PROFILE.phone}</span>
-                  </div>
-                </div>
-                <ArrowUpRightIcon size={16} />
-              </a>
 
               <a
                 href={PROFILE.linkedinUrl}
